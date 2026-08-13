@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sheesh Mahal — The Royal Atelier</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@500;600&display=swap');
+:root{--ivory:#f4e7cf;--cream:#fff5df;--gold:#c99b48;--gold2:#efd58f;--stone:#d9c2a0;--rose:#a95d50;--green:#4d7359;--brown:#75523a;--ink:#3e2922}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#3a211b;color:var(--ink);font-family:"DM Mono",monospace;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body:before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.11;background-image:radial-gradient(#6d4938 .6px,transparent .8px);background-size:6px 6px}
+.scene{position:relative;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(110deg,#c9a878,#f4e7cf 38%,#d4b582 75%,#806044)}
+.scene:after{content:"";position:absolute;inset:2.5%;z-index:30;border:1px solid #f3d78caa;box-shadow:inset 0 0 0 7px #6e432c25,inset 0 0 100px #4d2e1d33;pointer-events:none}
+
+.sky{position:absolute;inset:0;background:linear-gradient(#e9d6b5 0 58%,#b18a62 58% 100%)}
+.sunlight{position:absolute;z-index:2;left:8%;top:-8%;width:58%;height:78%;background:radial-gradient(ellipse at 30% 40%,#fff6cfcc 0 12%,#f6d99d77 28%,transparent 65%);filter:blur(10px);animation:light 8s ease-in-out infinite}
+@keyframes light{0%,100%{opacity:.7;transform:translateX(0)}50%{opacity:1;transform:translateX(18px)}}
+
+.arch{position:absolute;z-index:5;left:7%;top:8%;height:73%;width:42%;border:13px solid #c5a16b;border-bottom:0;border-radius:260px 260px 0 0;background:linear-gradient(90deg,#b78d5f,#f2dfbe 48%,#b48b5e);box-shadow:inset 0 0 40px #6c4a2a55,0 12px 30px #4b2e1d25}
+.arch:before{content:"";position:absolute;inset:15px;border:2px solid #f5dc9c;border-bottom:0;border-radius:245px 245px 0 0}
+.arch:after{content:"";position:absolute;inset:35px 45px 0;background:linear-gradient(#87b4c0aa,#d4e7dd 45%,#6b8c5e 46% 100%);border-radius:200px 200px 0 0}
+.inner-arch{position:absolute;z-index:7;left:25%;top:20%;width:24%;height:56%;border:8px solid #c7a16a;border-bottom:0;border-radius:160px 160px 0 0;background:#b7d3d0}
+.inner-arch:after{content:"";position:absolute;inset:15px;background:linear-gradient(#8bb9c3,#c9dfd3 55%,#66885f);border-radius:140px 140px 0 0}
+.jharokha{position:absolute;z-index:10;right:5%;top:12%;width:36%;height:67%;background:#e8d6b5;border:10px solid #b99360;box-shadow:inset 0 0 35px #72503244}
+.jharokha:before{content:"";position:absolute;inset:12px;border:5px solid #c9a46c;background:radial-gradient(circle,#c4a164 0 2px,transparent 3px);background-size:11px 11px}
+.jharokha:after{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(90deg,transparent,#fff7dc55,transparent);animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{transform:translateX(12px);opacity:.7}}
+
+.column{position:absolute;z-index:12;bottom:18%;width:6.5%;height:73%;background:linear-gradient(90deg,#a67d4e,#f2dfbb 48%,#b18a59);box-shadow:inset 7px 0 10px #70482222}.column:before{content:"";position:absolute;top:-28px;left:-18%;width:136%;height:34px;background:#b28a58;border-radius:8px;box-shadow:0 -9px #d6b67e}.column:after{content:"";position:absolute;bottom:-15px;left:-16%;width:132%;height:25px;background:#a67b4d;border-radius:5px}
+.col1{left:1%}.col2{left:48%}.col3{right:2%}
+
+.flower{position:absolute;z-index:13;bottom:17%;width:105px;height:70px;border-radius:50% 50% 12% 12%;background:#8b5b37;box-shadow:0 9px 14px #41271944}
+.flower:before{content:"";position:absolute;left:25px;top:-50px;width:70px;height:60px;background:radial-gradient(circle at 30% 60%,#b76e75 0 13px,transparent 14px),radial-gradient(circle at 65% 35%,#c78b91 0 12px,transparent 13px),radial-gradient(circle at 75% 70%,#d59a8c 0 13px,transparent 14px),radial-gradient(circle at 25% 30%,#d18e8c 0 12px,transparent 13px),radial-gradient(circle at 52% 60%,#73915f 0 14px,transparent 15px)}
+.f1{left:14%}.f2{right:11%;transform:scale(1.15)}
+
+.curtain{position:absolute;z-index:18;top:0;width:18%;height:100%;background:linear-gradient(90deg,#8b493d,#c77e6b 45%,#754036);box-shadow:inset -18px 0 35px #49241f55}.curtain.left{left:-3%;clip-path:polygon(0 0,100% 0,76% 100%,0 100%)}.curtain.right{right:-3%;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,76% 100%,0 100%)}.curtain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 17%,#f2c49a22 18% 21%,transparent 22% 34%)}
+
+.rug{position:absolute;z-index:16;bottom:0;left:0;width:100%;height:24%;background:linear-gradient(#b27a4d,#8c5437);border-top:8px solid #c99b48;box-shadow:inset 0 20px 35px #5a322244}.rug:after{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(90deg,#e3c17822 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,#4e241c22 0 2px,transparent 2px 45px)}
+
+.title{position:absolute;z-index:25;top:7%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 8px #6d493844}
+.title small{font-size:10px;letter-spacing:.28em;color:#4d3424;font-weight:700;text-shadow:0 1px 0 #fff8df}.title h1{font:700 clamp(38px,5vw,76px) "Cinzel";letter-spacing:.12em;color:#6e3d20;margin:8px 0;text-shadow:0 2px 0 #f5dfad,0 5px 14px #6b482b33}.title p{font:italic 15px "Playfair Display";margin:0;color:#55392a;font-weight:600}
+
+.painting{position:absolute;z-index:24;left:50%;top:25%;transform:translateX(-50%);width:min(24vw,310px);height:42%;min-width:205px;background:#a46d3b;border:9px solid #bd904e;box-shadow:0 18px 35px #4a2a1b55}
+.painting:before{content:"";position:absolute;inset:8px;background:#f1ddba}
+.painting .art{position:absolute;inset:18px;background:radial-gradient(circle at 52% 34%,#e3a33e 0 11%,transparent 12%),radial-gradient(ellipse at 49% 67%,#b85d4f 0 25%,transparent 26%),linear-gradient(135deg,transparent 0 42%,#52715b 43% 50%,transparent 51%),linear-gradient(30deg,transparent 0 54%,#d09248 55% 62%,transparent 63%);animation:art 7s ease-in-out infinite}
+@keyframes art{50%{filter:saturate(1.18);transform:scale(1.012)}}
+
+.easel{position:absolute;z-index:23;left:50%;top:22%;transform:translateX(-50%);width:min(28vw,370px);height:67%}.easel .leg{position:absolute;bottom:0;width:10px;height:48%;background:#80532f;border-radius:8px}.easel .a{left:13%;transform:rotate(8deg)}.easel .b{right:13%;transform:rotate(-8deg)}.easel .c{left:49%;height:57%}.shelf{position:absolute;left:3%;right:3%;top:65%;height:13px;background:#8a5a32;border-radius:50%}
+
+.artist{position:absolute;z-index:27;right:16%;bottom:18%;width:145px;height:260px;animation:artist 6s ease-in-out infinite}
+@keyframes artist{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.artist .head{position:absolute;top:0;left:48px;width:52px;height:58px;border-radius:50%;background:#ad6849;border:2px solid #6c3e2d}.artist .hair{position:absolute;top:-8px;left:40px;width:70px;height:40px;border-radius:50%;background:#271714}.artist .body{position:absolute;top:58px;left:28px;width:92px;height:120px;border-radius:40px 40px 12px 12px;background:#315b4c}.artist .dhoti{position:absolute;top:165px;left:34px;width:84px;height:62px;background:#e7d2aa;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}.artist .arm{position:absolute;left:91px;top:83px;width:75px;height:13px;border-radius:10px;background:#ad6849;transform-origin:left;transform:rotate(-28deg);animation:arm 3.2s ease-in-out infinite alternate}.artist .brush{position:absolute;left:156px;top:78px;width:72px;height:5px;background:#8c5a34;transform-origin:left;transform:rotate(-28deg);animation:brush 3.2s ease-in-out infinite alternate}.artist .brush:after{content:"";position:absolute;right:-8px;top:-5px;width:18px;height:14px;background:#c99b48;clip-path:polygon(0 0,100% 50%,0 100%)}@keyframes arm{to{transform:rotate(-10deg)}}@keyframes brush{to{transform:rotate(-10deg)}}
+
+.tools{position:absolute;z-index:28;left:12%;bottom:22%;width:140px;height:150px}.jar{position:absolute;bottom:0;left:42px;width:58px;height:65px;border-radius:8px 8px 17px 17px;background:#a76847;border:3px solid #65402c}.brush{position:absolute;bottom:43px;width:7px;height:115px;background:#70472d;transform-origin:bottom;animation:sway 4s ease-in-out infinite}.brush:after{content:"";position:absolute;top:-16px;left:-5px;width:17px;height:25px;border-radius:60% 60% 20% 20%;background:#d5a64d}.br1{left:45px;transform:rotate(-20deg)}.br2{left:66px;animation-delay:-1s}.br3{left:87px;transform:rotate(20deg);animation-delay:-2s}@keyframes sway{50%{transform:rotate(8deg) translateY(-4px)}}
+
+.lotus{position:absolute;z-index:29;right:13%;bottom:25%;width:130px;height:70px}.lotus:before{content:"";position:absolute;left:20px;top:30px;width:90px;height:35px;background:#9b6b3f;border-radius:50%}.petal{position:absolute;width:35px;height:50px;background:#d99a91;border-radius:60% 60% 45% 45%;transform-origin:bottom;animation:petal 5s ease-in-out infinite}.p1{left:22px;transform:rotate(-25deg)}.p2{left:48px;transform:rotate(-7deg);animation-delay:-1s}.p3{left:73px;transform:rotate(14deg);animation-delay:-2s}.p4{left:97px;transform:rotate(32deg);animation-delay:-3s}@keyframes petal{50%{transform:translateY(-5px) rotate(2deg)}}
+
+.player{position:absolute;z-index:40;left:50%;bottom:2.5%;transform:translateX(-50%);width:min(650px,64vw);padding:10px 12px;background:#fff9ecf2;border:1.5px solid #b6813dcc;border-radius:17px;backdrop-filter:blur(12px);display:grid;grid-template-columns:1fr;gap:7px;box-shadow:0 12px 35px #5a321e35}.player-top{display:flex;align-items:center;gap:10px}.cover{width:40px;height:40px;flex:0 0 40px;border-radius:9px;background:linear-gradient(145deg,#c99b48,#a95d50);display:grid;place-items:center;color:white}.song{flex:1;min-width:0}.song b{display:block;font-size:10px;color:#4d2e1d;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song span{font-size:7px;color:#76553e}.goldplay{width:38px;height:38px;border:0;border-radius:50%;background:#a95d50;color:white;cursor:pointer;box-shadow:0 5px 12px #6b3b2b33;transition:.25s}.goldplay:hover{transform:scale(1.06);background:#8f4c41}.track-pills{display:flex;gap:5px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}.track-pills::-webkit-scrollbar{display:none}.track-pills button{flex:0 0 auto;border:1px solid #bd8c4e88;background:#fffaf0;color:#68472f;border-radius:99px;padding:6px 8px;font:500 7px "DM Mono";cursor:pointer}.track-pills button.active,.track-pills button:hover{background:#d9aa4b;color:#fff}.spotify-frame{width:100%;height:78px;border:0;border-radius:12px}.spotify-link{font-size:7px;color:#79502c;text-decoration:none;text-align:right;font-weight:700}.royal-play{width:40px;height:40px;border:0;border-radius:50%;background:#a95d50;color:#fff7e5;font-size:14px;box-shadow:0 4px 12px #6d3d2d33;cursor:pointer;flex:0 0 auto}.royal-play:active{transform:scale(.93)}.track-row{display:flex;gap:6px;overflow:hidden}.track-chip{border:1px solid #b6813d66;background:#fffaf0;color:#60402b;border-radius:99px;padding:6px 9px;font:600 7px "DM Mono";white-space:nowrap;cursor:pointer;transition:.25s}.track-chip:hover,.track-chip.active{background:#a95d50;color:#fff7e5;border-color:#a95d50}
+
+.note{position:absolute;z-index:35;left:7%;top:30%;width:185px;text-align:center;color:#4c3326}.note small{font-size:8px;letter-spacing:.12em;font-weight:700;color:#6c472d}.note p{font:italic 19px/1.3 "Playfair Display";margin:6px 0;font-weight:600;text-shadow:0 1px 0 #fff2d4}.note:before,.note:after{content:"✦";color:#a8732d;font-size:12px;margin:0 8px}
+
+.spark{position:fixed;z-index:100;pointer-events:none;color:#c99b48;font-size:20px;animation:spark 1.1s ease forwards}@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(25deg) scale(1.25)}}
+
+@media(max-width:850px){
+ .arch{left:3%;width:55%}.inner-arch{left:26%;width:25%}.jharokha{right:2%;width:39%}.artist{right:7%;transform:scale(.72);transform-origin:bottom}.tools{left:3%;transform:scale(.7);transform-origin:bottom}.lotus{right:2%;transform:scale(.7)}.note{left:2%;width:140px}.player{width:64vw}
+}
+@media(max-width:600px){
+ .title{top:5%}.title small{font-size:6px}.title h1{font-size:30px}.title p{font-size:10px}
+ .curtain{width:20%}.arch{top:13%;height:64%;width:68%;left:0;border-width:8px}.jharokha{top:18%;height:58%;right:-2%;width:44%;border-width:7px}.inner-arch{display:none}
+ .painting{width:29vw;min-width:135px;height:38%;top:28%;border-width:6px}.easel{width:34vw;height:58%;top:25%}
+ .artist{right:1%;bottom:20%;transform:scale(.5);transform-origin:bottom}.tools{left:-2%;bottom:23%;transform:scale(.48);transform-origin:bottom}.lotus{right:-1%;bottom:27%;transform:scale(.48)}
+ .note{display:none}.player{width:92vw;bottom:2%;padding:9px}.spotify-frame{height:72px}.track-row{gap:4px}.track-chip{font-size:6px;padding:5px 7px}.song b{font-size:8px}
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+ <div class="sky"></div><div class="sunlight"></div>
+ <div class="arch"></div><div class="inner-arch"></div><div class="jharokha"></div>
+ <div class="column col1"></div><div class="column col2"></div><div class="column col3"></div>
+ <div class="curtain left"></div><div class="curtain right"></div>
+ <div class="flower f1"></div><div class="flower f2"></div>
+ <div class="title"><small>राजसी कला कक्ष · ROYAL ART ATELIER</small><h1>SHEESH MAHAL</h1><p>an afternoon of colour, craft & quiet music</p></div>
+ <div class="note"><small>THE ARTIST'S NOTE</small><p id="quote">“Let the colors speak before the words do.”</p></div>
+
+ <div class="easel"><div class="leg a"></div><div class="leg b"></div><div class="leg c"></div><div class="shelf"></div>
+   <div class="painting"><div class="art"></div></div>
+ </div>
+
+ <div class="artist"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="dhoti"></div><div class="arm"></div><div class="brush"></div></div>
+
+ <div class="tools"><div class="brush br1"></div><div class="brush br2"></div><div class="brush br3"></div><div class="jar"></div></div>
+ <div class="lotus"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div></div>
+
+ <div class="rug"></div>
+
+ <div class="player">
+   <div class="player-top">
+     <div class="cover">♪</div>
+     <div class="song"><b id="trackTitle">Afreen Afreen</b><span id="trackArtist">Rahat Fateh Ali Khan · Momina Mustehsan</span></div>
+     <button class="goldplay" onclick="openSpotify()">▶</button>
+   </div>
+   <div class="track-pills" id="trackPills">
+     <button onclick="pick(0)">Afreen Afreen</button>
+     <button onclick="pick(1)">Maula Mere Maula</button>
+     <button onclick="pick(2)">Tajdar-E-Haram</button>
+     <button onclick="pick(3)">Saiyyan</button>
+     <button onclick="pick(4)">Tu Jhoom</button>
+     <button onclick="pick(5)">Tere Bina</button>
+   </div>
+   <iframe class="spotify-frame" src="https://open.spotify.com/embed/playlist/0i57IluKt4XpRhXYF48K4h?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+   <a class="spotify-link" href="https://open.spotify.com/playlist/0i57IluKt4XpRhXYF48K4h" target="_blank" rel="noopener">OPEN THE FULL 95-SONG PLAYLIST ON SPOTIFY ↗</a>
+ </div>
+</div>
+
+<script>
+const playlistSongs=[
+'Afreen Afreen','Maula Mere Maula','Tajdar-E-Haram','Saiyyan',
+'Tu Jhoom','Tere Bina','Bulleya','Kabira'
+];
+let qi=0;magic('♫')}
+function prev(){i=(i+tracks.length-1)%tracks.length;setTrack();magic('♫')}
+
+const selectedTracks=[
+ ['Afreen Afreen','Rahat Fateh Ali Khan · Momina Mustehsan'],
+ ['Maula Mere Maula','Roop Kumar Rathod'],
+ ['Tajdar-E-Haram','Atif Aslam'],
+ ['Saiyyan','Kailash Kher'],
+ ['Tu Jhoom','Naseebo Lal · Abida Parveen'],
+ ['Tere Bina','A.R. Rahman · Chinmayi · Murtuza Khan · Qadir Khan']
+];
+let selected=0;
+function pick(n){
+ selected=n;
+ document.getElementById('trackTitle').textContent=selectedTracks[n][0];
+ document.getElementById('trackArtist').textContent=selectedTracks[n][1];
+ document.querySelectorAll('.track-pills button').forEach((b,k)=>b.classList.toggle('active',k===n));
+ magic('♪');
+}
+function openSpotify(){
+ window.open('https://open.spotify.com/playlist/0i57IluKt4XpRhXYF48K4h','_blank','noopener');
+}
+pick(0);
+
+const playlistTracks=[
+ ['Afreen Afreen','Rahat Fateh Ali Khan · Momina Mustehsan'],
+ ['Maula Mere Maula','Roop Kumar Rathod'],
+ ['Tajdar-E-Haram','Atif Aslam'],
+ ['Saiyyan','Kailash Kher'],
+ ['Tu Jhoom','Naseebo Lal · Abida Parveen'],
+ ['Tere Bina','A.R. Rahman · Chinmayi'],
+ ['Bulleya','Pritam · Amit Mishra · Shilpa Rao']
+];
+const trackBox=document.getElementById('tracks');
+playlistTracks.slice(0,5).forEach((t,n)=>{
+ const b=document.createElement('button'); b.className='track-chip'+(n===0?' active':''); b.textContent=t[0];
+ b.onclick=()=>{document.getElementById('now').textContent=t[0];document.getElementById('artist').textContent=t[1];document.querySelectorAll('.track-chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');magic('♪')};
+ trackBox.appendChild(b);
+});
+function openPlaylist(){window.open('https://open.spotify.com/playlist/0i57IluKt4XpRhXYF48K4h','_blank','noopener');magic('♫');}
+
+const quotes=[
+'“Let the colors speak before the words do.”',
+'“A little rang, a little rooh.”',
+'“The finest art begins with patience.”',
+'“Create softly. Leave something behind.”',
+'“Riyaaz of the hand, music of the soul.”'
+];
+let qi=0;
+setInterval(()=>{qi=(qi+1)%quotes.length;const q=document.getElementById('quote');q.style.opacity=0;setTimeout(()=>{q.textContent=quotes[qi];q.style.opacity=1},300)},5000);
+
+function magic(sym='✦'){
+ for(let n=0;n<10;n++){
+  const e=document.createElement('div');e.className='spark';e.textContent=sym;
+  e.style.left=(innerWidth*.5+(Math.random()*330-165))+'px';
+  e.style.top=(innerHeight*.48+(Math.random()*230-115))+'px';
+  e.style.setProperty('--x',(Math.random()*180-90)+'px');
+  e.style.setProperty('--y',(Math.random()*150-120)+'px');
+  document.body.appendChild(e);setTimeout(()=>e.remove(),1100);
+ }
+ document.getElementById('scene').animate([{filter:'brightness(1)'},{filter:'brightness(1.07)'},{filter:'brightness(1)'}],{duration:500});
+}
+document.getElementById('scene').addEventListener('click',e=>{
+ if(!e.target.closest('.player')) magic(['✦','✧','❋','•'][Math.floor(Math.random()*4)]);
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle()}});
+setTrack();
+</script>
+</body>
+</html>
